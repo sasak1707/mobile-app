@@ -1,5 +1,5 @@
 const url = "https://fgizmatxxjskkdgrftwu.supabase.co";
-const key = "ВСТАВЬ_PUBLISHABLE_KEY";
+const key = "sb_publishable_ptYIn72Vsi1-qFGJo4wV8Q_PO7Ii9WN";
 
 const db = window.supabase.createClient(url, key);
 
