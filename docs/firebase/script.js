@@ -16,7 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "ВСТАВЬ_API_KEY",
+    apiKey: "AIzaSyCpM8tzesR7wgRp4C09J6VLC-pBOBOzmZ0",
     authDomain: "mobile-app-sasak.firebaseapp.com",
     projectId: "mobile-app-sasak",
     storageBucket: "mobile-app-sasak.firebasestorage.app",
