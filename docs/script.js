@@ -50,3 +50,42 @@ async function showUsers() {
 document.getElementById("loadUsers").onclick = showUsers;
 
 showUsers();
+// Авторизация через GitHub
+const loginButton = document.getElementById("githubLogin");
+const logoutButton = document.getElementById("logout");
+const statusText = document.getElementById("authStatus");
+
+loginButton.onclick = async () => {
+    const { error } = await db.auth.signInWithOAuth({
+        provider: "github",
+        options: {
+            redirectTo: "https://sasak1707.github.io/mobile-app/"
+        }
+    });
+
+    if (error) {
+        statusText.textContent = error.message;
+    }
+};
+
+// Проверка состояния пользователя
+db.auth.onAuthStateChange((event, session) => {
+    if (session) {
+        const user = session.user;
+
+        statusText.textContent = "Вы вошли как: " +
+            (user.user_metadata.user_name || user.email);
+
+        loginButton.hidden = true;
+        logoutButton.hidden = false;
+    } else {
+        statusText.textContent = "Вход не выполнен";
+        loginButton.hidden = false;
+        logoutButton.hidden = true;
+    }
+});
+
+// Выход из аккаунта
+logoutButton.onclick = async () => {
+    await db.auth.signOut();
+};
