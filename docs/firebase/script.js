@@ -16,12 +16,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCpM8tzesR7wgRp4C09J6VLC-pBOBOzmZ0",
-    authDomain: "mobile-app-sasak.firebaseapp.com",
-    projectId: "mobile-app-sasak",
-    storageBucket: "mobile-app-sasak.firebasestorage.app",
-    messagingSenderId: "156592481631",
-    appId: "1:156592481631:web:f1fba7149d750e146ac2ea"
+    apiKey: "AIzaSyAmfkwhQIm8sh1Xf1g664Ts11CKxq9KyGc",
+    authDomain: "sasak-mobile-v2.firebaseapp.com",
+    projectId: "sasak-mobile-v2",
+    storageBucket: "sasak-mobile-v2.firebasestorage.app",
+    messagingSenderId: "531938329565",
+    appId: "1:531938329565:web:2a44a66202b956ab332c34",
+    measurementId: "G-CYEDKMDFLZ"
 };
 
 const app = initializeApp(firebaseConfig);
