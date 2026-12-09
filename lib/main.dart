@@ -1,10 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) {
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: "AIzaSyAmfkwhQIm8sh1Xf1g664Ts11CKxq9KyGc",
+      authDomain: "sasak-mobile-v2.firebaseapp.com",
+      projectId: "sasak-mobile-v2",
+      storageBucket: "sasak-mobile-v2.firebasestorage.app",
+      messagingSenderId: "531938329565",
+      appId: "1:531938329565:web:2a44a66202b956ab332c34",
+    ),
+  );
+} else {
   await Firebase.initializeApp();
+}
   runApp(const MobileApp());
 }
 
@@ -31,7 +45,11 @@ class AuthScreen extends StatelessWidget {
   Future<void> signIn(BuildContext context) async {
     try {
       final provider = GithubAuthProvider();
-      await FirebaseAuth.instance.signInWithProvider(provider);
+      if (kIsWeb) {
+  await FirebaseAuth.instance.signInWithPopup(provider);
+} else {
+  await FirebaseAuth.instance.signInWithProvider(provider);
+}
     } catch (error) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
