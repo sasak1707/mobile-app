@@ -1,0 +1,44 @@
+name: Generate Android Certificate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Generate certificate
+        run: |
+          keytool -genkeypair \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Show fingerprints
+        run: |
+          keytool -list -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey
+
+      - name: Export certificate for GitHub Secrets
+        run: base64 -w 0 debug.keystore > keystore-base64.txt
+
+      - name: Upload signing file
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-file
+          path: keystore-base64.txt
+          retention-days: 1
