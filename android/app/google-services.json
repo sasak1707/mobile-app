@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "531938329565",
+    "project_id": "sasak-mobile-v2",
+    "storage_bucket": "sasak-mobile-v2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:531938329565:android:51d8d18fda5dacdb332c34",
+        "android_client_info": {
+          "package_name": "com.example.mobile_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFzZJ0GWQN3Lp8k8lJBLvffpUoJq38FcA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
