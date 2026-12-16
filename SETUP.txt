@@ -1,0 +1,11 @@
+Repository: sasak1707/mobile-app
+Firebase project: sasak-mobile-v2
+Copy the five files into the matching paths in the repository.
+In Firebase Console > Project settings > Cloud Messaging > Web Push certificates, generate/copy the public key for sasak-mobile-v2.
+In GitHub > Settings > Secrets and variables > Actions > Variables create FCM_WEB_VAPID_KEY with that public key.
+Commit changes. Wait for Build Flutter Web and Build Android APK in Actions.
+Open https://sasak1707.github.io/mobile-app/flutter/ and click Enable notifications, allow browser permission.
+For Android install the new APK and enable notifications. Firebase Android config must match applicationId com.example.mobile_app.
+In Firebase Cloud Messaging create a Firebase Notification, select Android and Web app under Target, then Review > Publish.
+Foreground messages show a banner inside the app. Background system notifications depend on browser/OS permissions.
+Files prepared from repository snapshot. Flutter build was not run locally.
