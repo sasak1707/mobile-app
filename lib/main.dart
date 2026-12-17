@@ -196,6 +196,7 @@ class _LoginPageState extends State<LoginPage> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 22),
                   ),
+                  
                   const SizedBox(height: 24),
                   if (user == null)
                     FilledButton(
@@ -209,6 +210,22 @@ class _LoginPageState extends State<LoginPage> {
                       },
                       child: const Text('Выйти из аккаунта'),
                     ),
+                  if (user != null)
+  Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: FilledButton.icon(
+      icon: const Icon(Icons.person),
+      label: const Text('Личный кабинет'),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ProfilePage(),
+          ),
+        );
+      },
+    ),
+  ),
                   const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: busy ? null : enablePush,
