@@ -253,56 +253,108 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-class ProfilePage extends StatelessWidget {
-const ProfilePage({super.key});
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
 
-@override
-Widget build(BuildContext context) {
-final user = FirebaseAuth.instance.currentUser;
-
-return Scaffold(
-  appBar: AppBar(
-    title: const Text('Личный кабинет'),
-    centerTitle: true,
-  ),
-  body: Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 50,
-            backgroundImage: user?.photoURL != null
-                ? NetworkImage(user!.photoURL!)
-                : null,
-            child: user?.photoURL == null
-                ? const Icon(Icons.person, size: 50)
-                : null,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            user?.displayName ?? 'Пользователь',
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Email: ${user?.email ?? "Не указан"}',
-          ),
-          const SizedBox(height: 12),
-          const Text('Авторизация через GitHub'),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Назад'),
-          ),
-        ],
-      ),
-    ),
-  ),
-);
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
 }
+
+class _ProfilePageState extends State<ProfilePage> {
+  late Future<User?> _userFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _userFuture = loadUser();
+  }
+
+  Future<User?> loadUser() async {
+    await FirebaseAuth.instance.currentUser?.reload();
+    return FirebaseAuth.instance.currentUser;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Личный кабинет'),
+        centerTitle: true,
+      ),
+      body: FutureBuilder<User?>(
+        future: _userFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState ==
+              ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return const Center(
+              child: Text('Ошибка загрузки данных'),
+            );
+          }
+
+          final user = snapshot.data;
+
+          if (user == null) {
+            return const Center(
+              child: Text('Пользователь не найден'),
+            );
+          }
+
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundImage: user.photoURL != null
+                        ? NetworkImage(user.photoURL!)
+                        : null,
+                    child: user.photoURL == null
+                        ? const Icon(Icons.person, size: 50)
+                        : null,
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    user.displayName ?? 'Пользователь',
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Email: ${user.email ?? "Не указан"}',
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Авторизация через GitHub'),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Обновить данные'),
+                    onPressed: () {
+                      setState(() {
+                        _userFuture = loadUser();
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Назад'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
