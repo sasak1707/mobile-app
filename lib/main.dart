@@ -252,3 +252,57 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
+
+class ProfilePage extends StatelessWidget {
+const ProfilePage({super.key});
+
+@override
+Widget build(BuildContext context) {
+final user = FirebaseAuth.instance.currentUser;
+
+return Scaffold(
+  appBar: AppBar(
+    title: const Text('Личный кабинет'),
+    centerTitle: true,
+  ),
+  body: Center(
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          CircleAvatar(
+            radius: 50,
+            backgroundImage: user?.photoURL != null
+                ? NetworkImage(user!.photoURL!)
+                : null,
+            child: user?.photoURL == null
+                ? const Icon(Icons.person, size: 50)
+                : null,
+          ),
+          const SizedBox(height: 24),
+          Text(
+            user?.displayName ?? 'Пользователь',
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Email: ${user?.email ?? "Не указан"}',
+          ),
+          const SizedBox(height: 12),
+          const Text('Авторизация через GitHub'),
+          const SizedBox(height: 24),
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Назад'),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+}
+}
